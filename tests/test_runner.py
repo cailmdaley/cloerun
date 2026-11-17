@@ -205,3 +205,16 @@ def test_vectorized_needs_loglike_batch(tmp_path, monkeypatch):
     config.sampler["settings"]["vectorized"] = True
     with pytest.raises(ValueError, match="has no loglike_batch"):
         run_chain(config)
+
+
+def test_external_probe_by_dotted_path(tmp_path, monkeypatch):
+    package = tmp_path / "external"
+    package.mkdir()
+    (package / "__init__.py").write_text("")
+    (package / "probe.py").write_text("from toy_probe import *  # noqa: F401,F403\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    config = _config(tmp_path)
+    config.probe = {"kind": "external.probe"}
+    assert test_loglike(config) == 0.0
+    with pytest.raises(KeyError, match="Unknown probe kind 'nope'"):
+        loader.load_probe("nope")
