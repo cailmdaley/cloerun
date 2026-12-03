@@ -18,14 +18,30 @@ PROBES: dict[str, str] = {
     "3x2pt": "cloerun._core.probes.photo_cls",
     "CMBLxWL": "cloerun._core.probes.photo_cls",
     "CMBLxGC": "cloerun._core.probes.photo_cls",
+    "CMBLxGCph": "cloerun._core.probes.photo_cls",
     "CMBLx": "cloerun._core.probes.photo_cls",
+    "WL_CMBLxWL": "cloerun._core.probes.photo_cls",
+    "GCph_CMBLxGCph": "cloerun._core.probes.photo_cls",
     "5x2pt": "cloerun._core.probes.photo_cls",
 }
 
 # Probes whose config uses the photometric `data` layout (n(z), angular power
 # spectra, ...) instead of the spectroscopic one (redshifts, multipoles, ...).
 PHOTO_PROBES = frozenset(
-    {"WL", "GCph", "GGL", "2x2pt", "3x2pt", "CMBLxWL", "CMBLxGC", "CMBLx", "5x2pt"}
+    {
+        "WL",
+        "GCph",
+        "GGL",
+        "2x2pt",
+        "3x2pt",
+        "CMBLxWL",
+        "CMBLxGC",
+        "CMBLxGCph",
+        "CMBLx",
+        "WL_CMBLxWL",
+        "GCph_CMBLxGCph",
+        "5x2pt",
+    }
 )
 
 SAMPLERS: dict[str, str] = {

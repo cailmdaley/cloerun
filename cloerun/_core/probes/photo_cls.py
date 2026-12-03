@@ -28,8 +28,10 @@ from cloelike.EuclidLikelihood_photo_Cls import (
 from cloelike.EuclidLikelihood_CMBLensingCross import (
     EuclidLikelihood_5x2pt,
     EuclidLikelihood_CMBLx,
-    EuclidLikelihood_CMBLxGC,
+    EuclidLikelihood_CMBLxGCph,
     EuclidLikelihood_CMBLxWL,
+    EuclidLikelihood_GCph_CMBLxGCph,
+    EuclidLikelihood_WL_CMBLxWL,
 )
 
 from cloerun._core.config import PHOTO_BLOCKS, RunConfig
@@ -46,8 +48,11 @@ _LIKELIHOODS = {
     "2x2pt": EuclidLikelihood_2x2pt,
     "3x2pt": EuclidLikelihood_3x2pt,
     "CMBLxWL": EuclidLikelihood_CMBLxWL,
-    "CMBLxGC": EuclidLikelihood_CMBLxGC,
+    "CMBLxGC": EuclidLikelihood_CMBLxGCph,
+    "CMBLxGCph": EuclidLikelihood_CMBLxGCph,
     "CMBLx": EuclidLikelihood_CMBLx,
+    "WL_CMBLxWL": EuclidLikelihood_WL_CMBLxWL,
+    "GCph_CMBLxGCph": EuclidLikelihood_GCph_CMBLxGCph,
     "5x2pt": EuclidLikelihood_5x2pt,
 }
 
@@ -61,7 +66,10 @@ _BLOCKS = {
     "3x2pt": ("WL", "GGL", "GCph"),
     "CMBLxWL": ("CMBLxWL",),
     "CMBLxGC": ("CMBLxGC",),
+    "CMBLxGCph": ("CMBLxGC",),
     "CMBLx": ("CMBLxWL", "CMBLxGC"),
+    "WL_CMBLxWL": ("CMBLxWL", "WL"),
+    "GCph_CMBLxGCph": ("CMBLxGC", "GCph"),
     "5x2pt": ("CMBLxWL", "CMBLxGC", "WL", "GGL", "GCph"),
 }
 
